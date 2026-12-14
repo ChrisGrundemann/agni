@@ -17,7 +17,10 @@ the contact address.
     ├── email.js             ← builds mailto links from data attributes
     ├── robots.txt
     ├── sitemap.xml
+    ├── fonts/               ← self-hosted Source Serif 4 + Inter (variable woff2)
     ├── favicon.svg
+    ├── favicon-32.png       ← PNG fallback for browsers without SVG icons
+    ├── favicon-512.png
     ├── apple-touch-icon.png ← 180×180, inset ~14% for iOS's rounded mask
     └── og-image.png         ← 1200×630 social card
 ```
@@ -35,16 +38,20 @@ the CSP against a real deploy.
 
 | Token | Value | Use |
 | --- | --- | --- |
-| Burnt orange | `#E35B1E` | header band, section rules — not for text |
-| Link orange | `#C24A12` | link text (WCAG AA on off-white) |
-| Dark grey | `#2B2B2B` | all text |
-| Off-white | `#FAF8F5` | body background |
+| `--orange` | `#E35B1E` | header band, section rules; never text under 24px |
+| `--orange-ink` | `#B2440F` | links (5.3:1 on paper); hover `#7A2D08` |
+| `--ink` | `#1F1F1D` | all text, including on the band (4.55:1) |
+| `--ink-soft` | `#514C47` | secondary text, footer |
+| `--muted` | `#6F6B66` | muted text (5.0:1) |
+| `--hairline` | `#E2DBD2` | footer rule |
+| `--paper` | `#FAF8F5` | page background |
 
 - `404.html` has its own copy of the styles. **If you change a brand color,
   change it in both files.**
-- Dark grey on the orange band only passes AA for large text, so keep the
-  tagline at 24px or larger.
-- Fonts are system stacks only; the page makes no external requests.
+- Keep text on the orange band at 24px or larger.
+- Fonts are self-hosted from `public/fonts/` (Source Serif 4 for headings,
+  Inter for body); the page makes no external requests. CSP allows
+  `font-src 'self'` only.
 
 ## CSP
 
