@@ -13,6 +13,7 @@ the contact address.
 └── public/                  ← the static assets directory
     ├── index.html           ← the site (markup + inline <style>)
     ├── 404.html             ← served on unmatched paths
+    ├── thanks/index.html    ← /thanks/: Kit's sign-up redirect target (noindex)
     ├── _headers             ← security headers + CSP
     ├── email.js             ← builds mailto links from data attributes
     ├── robots.txt
@@ -59,6 +60,8 @@ the CSP against a real deploy.
 
 - `style-src 'unsafe-inline'` is required by the inline `<style>` blocks.
 - `script-src 'self'` allows `/email.js`. Don't add inline scripts.
+- `form-action 'self' https://app.kit.com` lets the sign-up form post to Kit.
+  The form is plain HTML: no Kit script or embed.
 - Enabling Rocket Loader or Cloudflare Web Analytics injects third-party
   scripts that the CSP will block.
 
