@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://agniadvisors.com/sitemap.xml
+Sitemap: https://agniadvisors.com/sona/sitemap.xml

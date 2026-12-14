@@ -1,0 +1,13 @@
+# Agni Advisors
+
+> Agni Advisors is an independent analyst firm covering network infrastructure and network automation. It publishes the annual State of Network Automation Report.
+
+## State of Network Automation Report
+
+- [2026 State of Network Automation Report](https://agniadvisors.com/sona/2026/): the annual survey of how organizations automate their networks, with findings, charts, vendor write-ups, and a benchmark readers can take.
+- [All editions](https://agniadvisors.com/sona/): the latest edition of the report.
+- [Sitemap of report pages](https://agniadvisors.com/sona/sitemap.xml)
+
+## About
+
+- [Agni Advisors](https://agniadvisors.com/): what the firm does and how to get in touch.
