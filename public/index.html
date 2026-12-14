@@ -4,20 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Agni Advisors | Practitioner-led network automation research</title>
-<meta name="description" content="Agni Advisors is a practitioner-led analyst firm. Our research starts in production: hands-on testing, operator surveys, and decades of running networks.">
+<meta name="description" content="Independent research for the people who run the network. Our first report, the 2026 State of Network Automation Report, is out.">
 <link rel="canonical" href="https://agniadvisors.com/">
 <meta name="theme-color" content="#E35B1E">
 <meta name="color-scheme" content="light">
 
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+
+<link rel="preload" href="/fonts/SourceSerif4-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/Inter-Variable.woff2" as="font" type="font/woff2" crossorigin>
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Agni Advisors">
 <meta property="og:locale" content="en_US">
 <meta property="og:url" content="https://agniadvisors.com/">
 <meta property="og:title" content="Agni Advisors | Practitioner-led network automation research">
-<meta property="og:description" content="Agni Advisors is a practitioner-led analyst firm. Our research starts in production: hands-on testing, operator surveys, and decades of running networks.">
+<meta property="og:description" content="Independent research for the people who run the network. Our first report, the 2026 State of Network Automation Report, is out.">
 <meta property="og:image" content="https://agniadvisors.com/og-image.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
@@ -26,22 +30,57 @@
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Agni Advisors | Practitioner-led network automation research">
-<meta name="twitter:description" content="Agni Advisors is a practitioner-led analyst firm. Our research starts in production: hands-on testing, operator surveys, and decades of running networks.">
+<meta name="twitter:description" content="Independent research for the people who run the network. Our first report, the 2026 State of Network Automation Report, is out.">
 <meta name="twitter:image" content="https://agniadvisors.com/og-image.png">
 <meta name="twitter:image:alt" content="Agni Advisors — independent research for the people who run the network.">
 
 <style>
+/* ---------- Fonts (self-hosted; CSP font-src 'self') ---------- */
+
+@font-face{
+  font-family:"Source Serif 4";
+  src:url("/fonts/SourceSerif4-Variable.woff2") format("woff2");
+  font-weight:200 900;
+  font-style:normal;
+  font-display:swap;
+}
+@font-face{
+  font-family:"Source Serif 4";
+  src:url("/fonts/SourceSerif4-Variable-Italic.woff2") format("woff2");
+  font-weight:200 900;
+  font-style:italic;
+  font-display:swap;
+}
+@font-face{
+  font-family:"Inter";
+  src:url("/fonts/Inter-Variable.woff2") format("woff2");
+  font-weight:100 900;
+  font-style:normal;
+  font-display:swap;
+}
+@font-face{
+  font-family:"Inter";
+  src:url("/fonts/Inter-Variable-Italic.woff2") format("woff2");
+  font-weight:100 900;
+  font-style:italic;
+  font-display:swap;
+}
+
 :root{
-  --orange:#E35B1E;        /* brand / header band / rules */
-  --orange-ink:#C24A12;    /* link text: 4.6:1 on --paper (WCAG AA) */
-  --orange-ink-hover:#9C3A0B;
-  --ink:#2B2B2B;
-  --ink-soft:#514C47;
-  --paper:#FAF8F5;
+  --orange:#E35B1E;          /* band, section rules; never text under 24px */
+  --orange-ink:#B2440F;      /* links: 5.3:1 on --paper */
+  --orange-ink-hover:#7A2D08;/* 9.0:1 on --paper */
+  --ink:#1F1F1D;             /* all text: 15.6:1 on --paper, 4.55:1 on --orange */
+  --ink-soft:#514C47;        /* secondary text, footer: 8.0:1 */
+  --muted:#6F6B66;           /* 5.0:1 */
   --hairline:#E2DBD2;
+  --paper:#FAF8F5;
+  --band:#F3F2EE;            /* secondary button hover */
+  --white:#FFFFFF;           /* button text, field fill */
+  --gray-400:#8A8984;        /* field border: 3.3:1 on paper */
   --measure:680px;
-  --serif:Georgia,"Iowan Old Style","Palatino Linotype","Book Antiqua","Noto Serif","Times New Roman",serif;
-  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+  --serif:"Source Serif 4",Georgia,serif;
+  --sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
 }
 
 *,*::before,*::after{box-sizing:border-box}
@@ -53,7 +92,8 @@ body{
   background:var(--paper);
   color:var(--ink);
   font-family:var(--sans);
-  font-size:1.0625rem;
+  font-weight:400;
+  font-size:1.0625rem;       /* 17px */
   line-height:1.75;
   text-rendering:optimizeLegibility;
   -webkit-font-smoothing:antialiased;
@@ -86,10 +126,10 @@ h1{
   margin:clamp(.75rem,2.5vw,1.125rem) 0 0;
   font-family:var(--serif);
   font-style:italic;
-  /* >=24px keeps this "large text" for WCAG AA (3:1) on the orange band */
-  font-size:clamp(1.5rem,3.4vw,1.75rem);
+  font-weight:400;
+  /* 28px; never under 24px on the band */
+  font-size:1.75rem;
   line-height:1.3;
-  letter-spacing:-0.01em;
   color:var(--ink);
   text-wrap:balance;
 }
@@ -100,17 +140,19 @@ main{
   padding-block:clamp(2.75rem,8vw,4.5rem) clamp(2.5rem,7vw,4rem);
 }
 
-section+section{
-  margin-top:clamp(2.75rem,8vw,4rem);
-  padding-top:clamp(2.25rem,6vw,3rem);
+/* 2px rule above each section head, 48px from rule to head,
+   64px between sections. */
+section{
+  padding-top:3rem;
   border-top:2px solid var(--orange);
 }
+section+section{margin-top:4rem}
 
 h2{
   margin:0 0 1.25rem;
   font-family:var(--serif);
   font-weight:700;
-  font-size:clamp(1.5rem,4.6vw,1.9375rem);
+  font-size:1.9375rem;       /* 31px */
   line-height:1.2;
   letter-spacing:-0.015em;
   text-wrap:balance;
@@ -120,28 +162,25 @@ h2{
 p{margin:0 0 1.35em}
 p:last-child{margin-bottom:0}
 
-/* ---------- Vendor note ---------- */
-
-.note{
-  margin-top:1.75rem;
-  padding:.125rem 0 .125rem clamp(1rem,3.5vw,1.375rem);
-  border-left:2px solid var(--orange);
-  color:var(--ink-soft);
-  font-size:1rem;
+ul{
+  margin:0 0 1.35em;
+  padding-left:1.25em;
 }
+li{margin-bottom:.75em}
+li:last-child{margin-bottom:0}
+li::marker{color:var(--ink-soft)}
 
-.note em{font-style:italic;color:var(--ink)}
+strong{font-weight:700}
 
 /* ---------- People ---------- */
 
-.person{margin-bottom:1.75rem}
-.person:last-child{margin-bottom:0}
-.person strong{font-weight:700}
+.person{margin-bottom:1.35em}
 
 /* ---------- Links ---------- */
 
 a{
   color:var(--orange-ink);
+  text-decoration:underline;
   text-decoration-thickness:1px;
   text-underline-offset:.18em;
 }
@@ -149,7 +188,104 @@ a:hover{color:var(--orange-ink-hover);text-decoration-thickness:2px}
 a:focus-visible{
   outline:2px solid var(--orange-ink);
   outline-offset:3px;
-  border-radius:2px;
+}
+
+/* ---------- Report ---------- */
+
+.dek{
+  margin:-.5rem 0 1.25rem;
+  font-family:var(--serif);
+  font-style:italic;
+  font-size:1.375rem;
+  line-height:1.3;
+  color:var(--ink);
+}
+
+.actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:.75rem;
+  margin-top:1.75rem;
+}
+
+/* ---------- Buttons (design system Button: ag-btn) ----------
+   Every state sets its own text color, so the generic a:hover rule
+   above can never repaint a label to match its background. */
+
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:44px;
+  min-width:44px;
+  padding:0 20px;
+  font:600 .9375rem/1.2 var(--sans);   /* 15px */
+  border:1px solid var(--ink);
+  border-radius:0;
+  cursor:pointer;
+  text-decoration:none;
+}
+.btn.primary,
+.btn.primary:link,
+.btn.primary:visited{background:var(--ink);border-color:var(--ink);color:var(--white)}
+.btn.primary:hover,
+.btn.primary:active{background:var(--orange-ink-hover);border-color:var(--orange-ink-hover);color:var(--white);text-decoration:none}
+.btn.secondary,
+.btn.secondary:link,
+.btn.secondary:visited{background:var(--white);border-color:var(--ink);color:var(--ink)}
+.btn.secondary:hover,
+.btn.secondary:active{background:var(--band);border-color:var(--ink);color:var(--ink);text-decoration:none}
+.btn:focus-visible{
+  outline:2px solid var(--orange-ink);
+  outline-offset:2px;
+}
+
+/* ---------- Sign-up (design system TextInput: ag-input) ---------- */
+
+.signup-form{margin-top:1.5rem}
+.signup-form label{
+  display:block;
+  margin-bottom:6px;
+  font:600 .9375rem/1.3 var(--sans);
+  color:var(--ink);
+}
+.signup-row{
+  display:flex;
+  gap:.75rem;
+}
+.signup-row input{
+  flex:1 1 auto;
+  min-width:0;
+  max-width:420px;
+  min-height:44px;
+  padding:0 12px;
+  font:400 1rem/1.3 var(--sans);       /* 16px: no zoom on phones */
+  color:var(--ink);
+  background:var(--white);
+  border:1px solid var(--gray-400);
+  border-radius:0;
+  appearance:none;
+  -webkit-appearance:none;
+}
+.signup-row input:hover{border-color:var(--ink-soft)}
+.signup-row input:focus-visible{
+  border-color:var(--ink);
+  outline:2px solid var(--orange-ink);
+  outline-offset:2px;
+}
+.signup-note{
+  margin-top:.75rem;
+  font-size:.875rem;
+  line-height:1.5;
+  color:var(--ink-soft);
+}
+
+@media (max-width:480px){
+  .actions,
+  .signup-row{flex-direction:column}
+  .actions .btn,
+  .signup-row .btn{width:100%}
+  .signup-row input{max-width:none}
 }
 
 /* ---------- Footer ---------- */
@@ -157,8 +293,9 @@ a:focus-visible{
 footer>.rule{
   border-top:1px solid var(--hairline);
   padding-block:clamp(1.75rem,5vw,2.5rem) clamp(2.5rem,7vw,3.5rem);
-  font-size:.9375rem;
-  line-height:1.7;
+  font-family:var(--sans);
+  font-size:.9375rem;        /* 15px */
+  line-height:1.65;
   color:var(--ink-soft);
 }
 
@@ -183,27 +320,58 @@ footer .legal{margin-top:.5rem}
 <main class="wrap">
 
   <section>
+    <h2>2026 State of Network Automation Report</h2>
+    <p class="dek">Welcome to the long middle</p>
+    <p>Two-thirds of the teams that automate want troubleshooting automated. About one in seven has done it. Our first report shows where network automation stands today, and what the teams further along do differently.</p>
+    <p>It draws on four years of the State of Network Automation survey, with 570 respondents this year and 1,435 since 2023, and maps 30 vendors against the 13 tasks operators automate. It&rsquo;s free to read, and you can use it: benchmark your team against the survey, map your tool stack, and compare vendors task by task.</p>
+    <div class="actions">
+      <a class="btn primary" href="/sona">Read the report</a>
+      <a class="btn secondary" href="/sona/2026/benchmark/">Benchmark your team</a>
+    </div>
+  </section>
+
+  <section>
     <h2>We fight for the users.</h2>
     <p>Agni Advisors is a practitioner-led analyst firm. Our research starts where the network actually lives: in production, with hands-on testing, operator surveys, and decades of running and buying infrastructure. We tell buyers what works, tell vendors what their users need, and keep the analysis independent of both.</p>
     <p>We&rsquo;re starting with network automation, including AIOps and AI-driven operations.</p>
   </section>
 
   <section>
-    <h2>Now in progress: The State of Network Automation 2026</h2>
-    <p>The State of Network Automation survey is the industry&rsquo;s largest dataset on real-world automation adoption, with 681 respondents in 2025. This year we&rsquo;re pairing it with vendor-level analysis: an independent landscape of commercial automation products, built on the community-led NAF framework, plus a buying framework for teams evaluating their options. Summary results debut at AutoCon 6 in Tucson this November.</p>
-    <p class="note"><em>Vendors:</em> briefings run September 28 through October 7. Vendors can fact-check technical accuracy; analysis and conclusions remain ours. <a data-u="analysts" data-d="agniadvisors.com" data-q="?subject=SoNA%202026%20vendor%20briefing">Get in touch&nbsp;&rarr;</a><noscript> Email analysts [at] agniadvisors [dot] com.</noscript></p>
+    <h2>Work with us</h2>
+    <p>We take on custom research in network automation, AIOps and AI-driven operations. Every project is data-driven and practitioner-led, and the analysis stays ours. We do three things:</p>
+    <ul>
+      <li><strong>Survey research.</strong> We design and field a survey for your question and turn the results into a report you can publish. The State of Network Automation report is an example.</li>
+      <li><strong>Lab testing.</strong> Senior practitioners put your product (or the products you&rsquo;re weighing) through real operational work, then write up what holds up and what doesn&rsquo;t.</li>
+      <li><strong>License the report.</strong> Use its exhibits, vendor write-ups, or excerpts in your own marketing and sales material.</li>
+    </ul>
+    <p>Most of this is for vendors, but operators can commission it too, for example as a lab evaluation ahead of a purchase. To start a conversation, email <a data-u="sales" data-d="agniadvisors.com"></a><noscript>sales [at] agniadvisors [dot] com</noscript>.</p> 
+    <p>For help with your own automation program, see <a href="https://khadga.consulting/" target="_blank" rel="noopener noreferrer">Khadga Consulting</a>.</p>
   </section>
 
   <section>
     <h2>Who we are</h2>
     <p class="person"><strong><a href="https://www.linkedin.com/in/cgrundemann/" target="_blank" rel="noopener noreferrer">Chris Grundemann</a></strong>, Principal Analyst. Built the networking and security research practices at GigaOm, creator of the State of Network Automation Survey, co-founder of the Network Automation Forum and AutoCon.</p>
-    <p class="person"><strong><a href="https://www.linkedin.com/in/andrew-green-tech/" target="_blank" rel="noopener noreferrer">Andrew Green</a></strong>, Analyst. Former tier 1 telco NOC engineer and GigaOm lead analyst for networking and security since 2020.</p>
+    <p>Each report draws on independent analysts and practitioners, credited in the report.</p>
+  </section>
+
+  <section aria-labelledby="signup-h">
+    <h2 id="signup-h">Hear about new surveys and reports</h2>
+    <p>Get an email when Agni Advisors opens a survey or publishes a report, starting with the 2027 State of Network Automation survey.</p>
+    <form class="signup-form" method="post" action="https://app.kit.com/forms/10332746/subscriptions">
+      <label for="signup-email">Email address</label>
+      <div class="signup-row">
+        <input id="signup-email" type="email" name="email_address" required autocomplete="email" spellcheck="false" aria-describedby="signup-note">
+        <button class="btn primary" type="submit">Sign up</button>
+      </div>
+      <p class="signup-note" id="signup-note">Your email address goes to Kit, our email provider. You can unsubscribe at any time.</p>
+    </form>
   </section>
 
 </main>
 
 <footer class="wrap">
   <div class="rule">
+  <p><a href="/sona">2026 State of Network Automation Report</a></p>
   <p><a data-u="analysts" data-d="agniadvisors.com"></a><noscript>analysts [at] agniadvisors [dot] com</noscript></p>
   <p class="legal">&copy; 2026 Agni Advisors, a Grundemann Technology Solutions company.</p>
   </div>

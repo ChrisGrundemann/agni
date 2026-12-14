@@ -9,20 +9,51 @@
 <meta name="color-scheme" content="light">
 
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
 
 <style>
+@font-face{
+  font-family:"Source Serif 4";
+  src:url("/fonts/SourceSerif4-Variable.woff2") format("woff2");
+  font-weight:200 900;
+  font-style:normal;
+  font-display:swap;
+}
+@font-face{
+  font-family:"Source Serif 4";
+  src:url("/fonts/SourceSerif4-Variable-Italic.woff2") format("woff2");
+  font-weight:200 900;
+  font-style:italic;
+  font-display:swap;
+}
+@font-face{
+  font-family:"Inter";
+  src:url("/fonts/Inter-Variable.woff2") format("woff2");
+  font-weight:100 900;
+  font-style:normal;
+  font-display:swap;
+}
+@font-face{
+  font-family:"Inter";
+  src:url("/fonts/Inter-Variable-Italic.woff2") format("woff2");
+  font-weight:100 900;
+  font-style:italic;
+  font-display:swap;
+}
+
 :root{
   --orange:#E35B1E;
-  --orange-ink:#C24A12;    /* link text: 4.6:1 on --paper (WCAG AA) */
-  --orange-ink-hover:#9C3A0B;
-  --ink:#2B2B2B;
+  --orange-ink:#B2440F;      /* links: 5.3:1 on --paper */
+  --orange-ink-hover:#7A2D08;
+  --ink:#1F1F1D;
   --ink-soft:#514C47;
   --paper:#FAF8F5;
+  --muted:#6F6B66;
   --hairline:#E2DBD2;
   --measure:680px;
-  --serif:Georgia,"Iowan Old Style","Palatino Linotype","Book Antiqua","Noto Serif","Times New Roman",serif;
-  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+  --serif:"Source Serif 4",Georgia,serif;
+  --sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
 }
 
 *,*::before,*::after{box-sizing:border-box}
@@ -73,7 +104,7 @@ body{
   text-decoration:none;
 }
 .wordmark a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.1em}
-.wordmark a:focus-visible{outline:3px solid var(--ink);outline-offset:6px;border-radius:2px}
+.wordmark a:focus-visible{outline:3px solid var(--ink);outline-offset:6px}
 
 /* ---------- Body ---------- */
 
@@ -106,7 +137,6 @@ a:hover{color:var(--orange-ink-hover);text-decoration-thickness:2px}
 a:focus-visible{
   outline:2px solid var(--orange-ink);
   outline-offset:3px;
-  border-radius:2px;
 }
 
 /* ---------- Footer ---------- */
@@ -115,7 +145,7 @@ footer>.rule{
   border-top:1px solid var(--hairline);
   padding-block:clamp(1.75rem,5vw,2.5rem) clamp(2.5rem,7vw,3.5rem);
   font-size:.9375rem;
-  line-height:1.7;
+  line-height:1.65;
   color:var(--ink-soft);
 }
 
