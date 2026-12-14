@@ -14,6 +14,7 @@ the contact address.
     ├── index.html           ← the site (markup + inline <style>)
     ├── 404.html             ← served on unmatched paths
     ├── thanks/index.html    ← /thanks/: Kit's sign-up redirect target (noindex)
+    ├── confirmed/index.html ← /confirmed/: Kit's after-confirmation redirect target (noindex, no script)
     ├── _headers             ← security headers + CSP
     ├── email.js             ← builds mailto links from data attributes
     ├── robots.txt
