@@ -8,5 +8,6 @@
     // Without this, unmatched paths return a bodiless 404 and public/404.html
     // is only reachable at its own URL. Default is "none".
     "not_found_handling": "404-page"
-  }
+  },
+  "previews": {}
 }
